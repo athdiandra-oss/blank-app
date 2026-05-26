@@ -1,0 +1,205 @@
+```python
+import streamlit as st
+
+# =========================
+# KONFIGURASI HALAMAN
+# =========================
+st.set_page_config(
+    page_title="ChemLab Mini Tools",
+    page_icon="🧪",
+    layout="centered"
+)
+
+# =========================
+# JUDUL
+# =========================
+st.title("🧪 ChemLab Mini Tools")
+st.write("Web sederhana untuk membantu praktikum Analisis Kimia")
+
+# =========================
+# MENU SIDEBAR
+# =========================
+menu = st.sidebar.selectbox(
+    "Pilih Tools",
+    [
+        "Beranda",
+        "Kalkulator Pengenceran",
+        "Tebak Warna Reaksi",
+        "Kenapa Gagal?"
+    ]
+)
+
+# =========================================================
+# BERANDA
+# =========================================================
+if menu == "Beranda":
+
+    st.header("Selamat Datang")
+
+    st.write(
+        "ChemLab Mini Tools dibuat untuk membantu mahasiswa Analisis Kimia."
+    )
+
+    st.subheader("Fitur Web")
+
+    st.write("✅ Kalkulator Pengenceran")
+    st.write("✅ Tebak Warna Reaksi")
+    st.write("✅ Analisis Kesalahan Praktikum")
+
+# =========================================================
+# KALKULATOR PENGENCERAN
+# =========================================================
+elif menu == "Kalkulator Pengenceran":
+
+    st.header("🧪 Kalkulator Pengenceran")
+
+    st.write("Menggunakan rumus:")
+
+    :contentReference[oaicite:0]{index=0}
+
+    M1 = st.number_input(
+        "Masukkan Konsentrasi Awal (M1)",
+        min_value=0.0
+    )
+
+    M2 = st.number_input(
+        "Masukkan Konsentrasi Akhir (M2)",
+        min_value=0.0
+    )
+
+    V2 = st.number_input(
+        "Masukkan Volume Akhir (V2 mL)",
+        min_value=0.0
+    )
+
+    if st.button("Hitung Pengenceran"):
+
+        if M1 > 0:
+
+            V1 = (M2 * V2) / M1
+
+            st.success(
+                f"Volume larutan yang dibutuhkan = {V1:.2f} mL"
+            )
+
+            st.info(
+                f"Ambil {V1:.2f} mL larutan stok lalu encerkan hingga {V2:.2f} mL"
+            )
+
+        else:
+            st.error("M1 tidak boleh nol")
+
+# =========================================================
+# TEBAK WARNA REAKSI
+# =========================================================
+elif menu == "Tebak Warna Reaksi":
+
+    st.header("🎨 Tebak Warna Reaksi")
+
+    st.write(
+        "Pilih larutan kimia untuk mengetahui warna reaksinya"
+    )
+
+    data_warna = {
+
+        "KMnO4": "Ungu",
+
+        "K2Cr2O7": "Oranye",
+
+        "CuSO4": "Biru",
+
+        "FeCl3": "Kuning kecoklatan",
+
+        "NiSO4": "Hijau",
+
+        "NaOH + Fenolftalein": "Merah muda",
+
+        "Iodin": "Coklat",
+
+        "AgNO3 + NaCl": "Endapan putih"
+    }
+
+    pilihan = st.selectbox(
+        "Pilih Larutan/Reaksi",
+        list(data_warna.keys())
+    )
+
+    if st.button("Lihat Warna"):
+
+        st.success(
+            f"Warna reaksi: {data_warna[pilihan]}"
+        )
+
+# =========================================================
+# KENAPA GAGAL?
+# =========================================================
+elif menu == "Kenapa Gagal?":
+
+    st.header("❌ Kenapa Praktikum Gagal?")
+
+    st.write(
+        "Pilih masalah yang terjadi saat praktikum"
+    )
+
+    masalah = st.selectbox(
+
+        "Masalah Praktikum",
+
+        [
+            "Titik akhir titrasi tidak jelas",
+            "Warna larutan berubah tiba-tiba",
+            "Hasil titrasi berbeda jauh",
+            "Endapan tidak terbentuk",
+            "Larutan terlalu keruh"
+        ]
+    )
+
+    if st.button("Analisis"):
+
+        if masalah == "Titik akhir titrasi tidak jelas":
+
+            st.warning("Kemungkinan penyebab:")
+
+            st.write("- Indikator terlalu banyak")
+            st.write("- Larutan terlalu encer")
+            st.write("- Pengadukan kurang baik")
+
+        elif masalah == "Warna larutan berubah tiba-tiba":
+
+            st.warning("Kemungkinan penyebab:")
+
+            st.write("- Kontaminasi bahan kimia")
+            st.write("- Reaksi oksidasi")
+            st.write("- pH berubah drastis")
+
+        elif masalah == "Hasil titrasi berbeda jauh":
+
+            st.warning("Kemungkinan penyebab:")
+
+            st.write("- Kesalahan pembacaan buret")
+            st.write("- Gelembung udara pada buret")
+            st.write("- Teknik titrasi kurang tepat")
+
+        elif masalah == "Endapan tidak terbentuk":
+
+            st.warning("Kemungkinan penyebab:")
+
+            st.write("- Konsentrasi terlalu rendah")
+            st.write("- Reagen salah")
+            st.write("- pH tidak sesuai")
+
+        elif masalah == "Larutan terlalu keruh":
+
+            st.warning("Kemungkinan penyebab:")
+
+            st.write("- Kontaminasi")
+            st.write("- Endapan belum disaring")
+            st.write("- Reaksi samping terjadi")
+
+# =========================
+# FOOTER
+# =========================
+st.markdown("---")
+
+st.caption("ChemLab Mini Tools © 2026")
+```
